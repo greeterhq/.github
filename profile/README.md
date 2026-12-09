@@ -20,7 +20,7 @@ promise high quality and low maintenance, but are often too costly to follow:
 # CORE
 gem install greeter-core
 # CLI
-greeter greet --name Ada
+greeter Ada
 # HTTP
 curl -X POST https://API_URL/greetings \
   -H "Idempotency-Key: $(uuidgen)" -d '{"name":"Ada"}'
@@ -59,6 +59,8 @@ flowchart TD
 | [greeter-core](https://github.com/greeterhq/greeter-core) | Pure Ruby domain core, no I/O. Published on RubyGems. | [![CI](https://github.com/greeterhq/greeter-core/actions/workflows/ci.yml/badge.svg)](https://github.com/greeterhq/greeter-core/actions/workflows/ci.yml) [![Gem](https://img.shields.io/gem/v/greeter-core)](https://rubygems.org/gems/greeter-core) |
 | [greeter-cli](https://github.com/greeterhq/greeter-cli) | Command-line client composing greeter-core | [![CI](https://github.com/greeterhq/greeter-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/greeterhq/greeter-cli/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/greeterhq/greeter-cli)](https://github.com/greeterhq/greeter-cli/releases/latest) |
 | [greeter-http](https://github.com/greeterhq/greeter-http) | AWS Lambda + API Gateway + DynamoDB, idempotent per-guest counts | [![CI](https://github.com/greeterhq/greeter-http/actions/workflows/ci.yml/badge.svg)](https://github.com/greeterhq/greeter-http/actions/workflows/ci.yml) |
+| [greeter-acceptance](https://github.com/greeterhq/greeter-acceptance) | Channel-neutral acceptance suite, release gate and channel ledger | [![CI](https://github.com/greeterhq/greeter-acceptance/actions/workflows/ci.yml/badge.svg)](https://github.com/greeterhq/greeter-acceptance/actions/workflows/ci.yml) |
+| [greeter-docs](https://github.com/greeterhq/greeter-docs) | Live documentation: specs, scenarios, ledger, API, contracts, SLOs, Wave 1 review | [![Docs](https://github.com/greeterhq/greeter-docs/actions/workflows/docs.yml/badge.svg)](https://greeterhq.github.io/greeter-docs/) |
 
 ## Testing strategy
 | Layer | Tooling | Status |
@@ -66,11 +68,11 @@ flowchart TD
 | Unit (domain) | RSpec, in-memory test doubles | ✅ |
 | Behaviour (BDD) | Cucumber / Gherkin | ✅ |
 | Static analysis | RuboCop | ✅ |
-| Cross-adapter compatibility | Shared specs across CLI and HTTP | 🔜 |
-| Contract | Pact | 🔜 |
-| Security | OWASP ZAP, dependency scanning | 🔜 |
-| Performance | k6 against SLOs | 🔜 |
-| Observability | OpenTelemetry | 🔜 |
+| Cross-adapter compatibility | [Shared acceptance suite](https://github.com/greeterhq/greeter-acceptance) gating CLI and HTTP releases; [traceability grid](https://greeterhq.github.io/greeter-docs/) | ✅ |
+| Contract | Pact consumer (greeter-acceptance) and provider verification (greeter-http) with can-i-deploy; [contract matrix](https://greeterhq.github.io/greeter-docs/contracts.html) | ✅ |
+| Security | OWASP ZAP API scan against dev, bundler-audit, Dependabot, checkov, SHA-pinned actions | ✅ |
+| Performance | k6 against SLOs (99.9% availability, p95 < 300 ms) gating prod; [SLO pages](https://greeterhq.github.io/greeter-docs/slo.html) | ✅ |
+| Observability | OpenTelemetry traces to AWS X-Ray, CloudWatch EMF metrics, burn-rate alarms | ✅ |
 
 ## Live documentation
 
@@ -83,6 +85,8 @@ with every feature.
 | greeter-core | [specs](https://github.com/greeterhq/greeter-core/tree/main/openspec/specs) | [changes](https://github.com/greeterhq/greeter-core/tree/main/openspec/changes) | [archive](https://github.com/greeterhq/greeter-core/tree/main/openspec/changes/archive) |
 | greeter-cli | [specs](https://github.com/greeterhq/greeter-cli/tree/main/openspec/specs) | [changes](https://github.com/greeterhq/greeter-cli/tree/main/openspec/changes) | [archive](https://github.com/greeterhq/greeter-cli/tree/main/openspec/changes/archive) |
 | greeter-http | [specs](https://github.com/greeterhq/greeter-http/tree/main/openspec/specs) | [changes](https://github.com/greeterhq/greeter-http/tree/main/openspec/changes) | [archive](https://github.com/greeterhq/greeter-http/tree/main/openspec/changes/archive) |
+| greeter-acceptance | [specs](https://github.com/greeterhq/greeter-acceptance/tree/main/openspec/specs) | [changes](https://github.com/greeterhq/greeter-acceptance/tree/main/openspec/changes) | [archive](https://github.com/greeterhq/greeter-acceptance/tree/main/openspec/changes/archive) |
+| greeter-docs | [specs](https://github.com/greeterhq/greeter-docs/tree/main/openspec/specs) | [changes](https://github.com/greeterhq/greeter-docs/tree/main/openspec/changes) | [archive](https://github.com/greeterhq/greeter-docs/tree/main/openspec/changes/archive) |
 
 **How a change flows:**
 stakeholder + requirements agent → change proposal (`openspec/changes/`) →
@@ -90,6 +94,8 @@ code-generating agents → tests → CI → spec merged into `openspec/specs/` a
 
 **Where to start:** read [greeter-core's specs](https://github.com/greeterhq/greeter-core/tree/main/openspec/specs)
 for the domain rules, then the adapter specs for how the CLI and HTTP API expose them.
+
+**Live docs site:** [greeterhq.github.io/greeter-docs](https://greeterhq.github.io/greeter-docs/) shows every requirement's latest result, the API, contracts and SLOs, and the [Wave 1 review](https://greeterhq.github.io/greeter-docs/wave-1-review.html): each exit criterion with its evidence, and a release note of every archived change.
 
 ## Follow along
 Weekly posts on what I built, what broke and what I learned:
