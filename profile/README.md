@@ -70,7 +70,7 @@ flowchart TD
 | Static analysis | RuboCop | ✅ |
 | Cross-adapter compatibility | [Shared acceptance suite](https://github.com/greeterhq/greeter-acceptance) gating CLI and HTTP releases; [traceability grid](https://greeterhq.github.io/greeter-docs/) | ✅ |
 | Contract | Pact consumer (greeter-acceptance) and provider verification (greeter-http) with can-i-deploy; [contract matrix](https://greeterhq.github.io/greeter-docs/contracts.html) | ✅ |
-| Security | OWASP ZAP API scan against dev, bundler-audit, Dependabot, checkov, SHA-pinned actions | ✅ |
+| Security | OWASP ZAP API scan against stage, bundler-audit, Dependabot, checkov, SHA-pinned actions | ✅ |
 | Performance | k6 against SLOs (99.9% availability, p95 < 300 ms) gating prod; [SLO pages](https://greeterhq.github.io/greeter-docs/slo.html) | ✅ |
 | Observability | OpenTelemetry traces to AWS X-Ray, CloudWatch EMF metrics, burn-rate alarms | ✅ |
 
